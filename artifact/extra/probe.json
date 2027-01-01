@@ -1,0 +1,284 @@
+{
+  "duckdb": "2.0.1",
+  "threads": 2,
+  "limit": "1350MB",
+  "chunks": 2,
+  "seconds": 0.7997956000035629,
+  "peak_working_set_bytes": 90611712,
+  "rows": [
+    {
+      "dataset": "TPC-H",
+      "variant": "SF0.1",
+      "count": 2402104,
+      "sizes": [
+        15000,
+        150000,
+        600526,
+        80000
+      ],
+      "metrics": [
+        {
+          "A": 1,
+          "D": 4,
+          "W": 28,
+          "X": 620,
+          "C": 3,
+          "nD": 20000,
+          "nW": 21436,
+          "maxR": 36,
+          "maxS": 7,
+          "total": 2402104,
+          "sizes": [
+            15000,
+            150000,
+            600526,
+            80000
+          ]
+        },
+        {
+          "A": 4,
+          "D": 1,
+          "W": 1,
+          "X": 56,
+          "C": 3,
+          "nD": 15000,
+          "nW": 150000,
+          "maxR": 56,
+          "maxS": 1,
+          "total": 2402104,
+          "sizes": [
+            80000,
+            600526,
+            150000,
+            15000
+          ]
+        }
+      ],
+      "keys": {
+        "dataset": "TPC-H",
+        "variant": "SF0.1",
+        "count": 2402104,
+        "X": 620,
+        "W": 28,
+        "D": 4,
+        "C": 3,
+        "E": 56,
+        "x": 8362,
+        "available": 21400,
+        "unique_customer": true,
+        "unique_order": true,
+        "covered": true
+      }
+    },
+    {
+      "dataset": "Orders",
+      "variant": "SF0.1",
+      "count": 475663,
+      "sizes": [
+        3111,
+        150000,
+        600526,
+        76039
+      ],
+      "metrics": [
+        {
+          "A": 1,
+          "D": 4,
+          "W": 28,
+          "X": 594,
+          "C": 3,
+          "nD": 16315,
+          "nW": 5066,
+          "maxR": 36,
+          "maxS": 7,
+          "total": 475663,
+          "sizes": [
+            3111,
+            150000,
+            600526,
+            76039
+          ]
+        },
+        {
+          "A": 4,
+          "D": 1,
+          "W": 1,
+          "X": 18,
+          "C": 3,
+          "nD": 3111,
+          "nW": 31264,
+          "maxR": 56,
+          "maxS": 1,
+          "total": 475663,
+          "sizes": [
+            76039,
+            600526,
+            150000,
+            3111
+          ]
+        }
+      ],
+      "keys": {
+        "dataset": "Orders",
+        "variant": "SF0.1",
+        "count": 475663,
+        "X": 594,
+        "W": 28,
+        "D": 4,
+        "C": 3,
+        "E": 56,
+        "x": 8362,
+        "available": 5030,
+        "unique_customer": true,
+        "unique_order": true,
+        "covered": true
+      }
+    }
+  ],
+  "events": [
+    [
+      "select * from settings",
+      0.005440699998871423
+    ],
+    [
+      "select count(*)=count(distinct x) from customers",
+      0.023152300011133775
+    ],
+    [
+      "select count(*)=count(distinct y) from r",
+      0.012434099990059622
+    ],
+    [
+      "select count(*) from s anti join r using(y)",
+      0.032743700008722953
+    ],
+    [
+      "select count(*) from (select y,z from s group by y,z having count(*)>1)",
+      0.09347019999404438
+    ],
+    [
+      "select count(*) from (select z,b from suppliers group by z,b having count(*)>1)",
+      0.011539800005266443
+    ],
+    [
+      "select max(n) from (select x,z,count(*) n from r join s using(y) group by x,z)",
+      0.09703530000115279
+    ],
+    [
+      "select max(n) from (select z,count(*) n from s group by z)",
+      0.01833549998991657
+    ],
+    [
+      "select count(*) from r",
+      0.001007800005027093
+    ],
+    [
+      "select count(*) from s",
+      0.0018583999917609617
+    ],
+    [
+      "select max(n) from (select x,count(*) n from r group by x)",
+      0.007135799998650327
+    ],
+    [
+      "select max(n) from (select y,count(*) n from s group by y)",
+      0.03318759999820031
+    ],
+    [
+      "create or replace temp table f as select x from customers",
+      0.0036686999956145883
+    ],
+    [
+      "create or replace temp table dt as select z,count(*) d from suppliers group by z",
+      0.00674579999758862
+    ],
+    [
+      "select count(*) from f",
+      0.0008777000039117411
+    ],
+    [
+      "select sum(d),max(d) from dt",
+      0.004671100003179163
+    ],
+    [
+      "select count(*) from dt where d=4",
+      0.0018069000070681795
+    ],
+    [
+      "create or replace temp table weights as select y,sum(d)::bigint w from s join dt using(z) group by y",
+      0.055987800005823374
+    ],
+    [
+      "select max(w) from weights",
+      0.002408500004094094
+    ],
+    [
+      "select count(*) from weights where w=28",
+      0.0021194000000832602
+    ],
+    [
+      "select x,sum(w) v from weights join r using(y) group by x order by v desc,x limit 1",
+      0.03408089998993091
+    ],
+    [
+      "select sum(w) from f join r using(x) join weights using(y)",
+      0.030988899990916252
+    ],
+    [
+      "select count(*) from f join r using(x)",
+      0.0056431999983033165
+    ],
+    [
+      "select max(n) from (select z,count(*) n from f join r using(x) join s using(y) group by z)",
+      0.048217099989415146
+    ],
+    [
+      "create or replace temp table f as select x from customers where keep",
+      0.004077899997355416
+    ],
+    [
+      "create or replace temp table dt as select z,count(*) d from suppliers where keep group by z",
+      0.006846899996162392
+    ],
+    [
+      "select count(*) from f",
+      0.0008490000036545098
+    ],
+    [
+      "select sum(d),max(d) from dt",
+      0.00248019999708049
+    ],
+    [
+      "select count(*) from dt where d=4",
+      0.0015625000087311491
+    ],
+    [
+      "create or replace temp table weights as select y,sum(d)::bigint w from s join dt using(z) group by y",
+      0.051027800000156276
+    ],
+    [
+      "select max(w) from weights",
+      0.0013329999928828329
+    ],
+    [
+      "select count(*) from weights where w=28",
+      0.0023400000063702464
+    ],
+    [
+      "select x,sum(w) v from weights join r using(y) group by x order by v desc,x limit 1",
+      0.031723299995064735
+    ],
+    [
+      "select sum(w) from f join r using(x) join weights using(y)",
+      0.02062909999222029
+    ],
+    [
+      "select count(*) from f join r using(x)",
+      0.006826700002420694
+    ],
+    [
+      "select max(n) from (select z,count(*) n from f join r using(x) join s using(y) group by z)",
+      0.02415530000871513
+    ]
+  ]
+}
